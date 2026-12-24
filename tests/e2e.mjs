@@ -13,7 +13,7 @@ async function open(url, options) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
   page.on("pageerror", (e) => problems.push(`${url} ${e.message}`));
-  page.on("console", (m) => m.type() === "error" && problems.push(`${url} ${m.text()}`));
+  page.on("console", (m) => m.type() === "error" && !m.text().includes("ERR_FAILED") && problems.push(`${url} ${m.text()}`));
   await page.goto(url);
   await page.waitForSelector("#picker button");
   return page;
@@ -93,7 +93,42 @@ for (const page of [phone, await open(GATE, { viewport: { width: 390, height: 84
 }
 step("the same on a phone, with no sideways scrolling");
 
-// 4. The page's own test.
+// 4. One desk is down. The others still answer, and the page says so.
+const broken = await open(FAMILY, desktop);
+await broken.route("http://localhost:8082/**", (r) => r.abort());
+await broken.click('[data-id="father"]');
+await broken.waitForFunction(() => document.querySelector("#caption").textContent.includes("stick"));
+await broken.click("#ask");
+await broken.click('dialog button[value="yes"]');
+const asked = Date.now();
+await head(broken, "Station Road Help Desk may have");
+assert.ok(Date.now() - asked < 3000, "good news does not wait for the desk that is down");
+await broken.waitForSelector('.desks li[data-state="down"]', { timeout: 15_000 });
+assert.match(await broken.textContent("#lead"), /^3 desks answered/);
+assert.equal(await broken.locator('.desks li[data-state="down"]').count(), 1);
+await shot(broken, "one-desk-down");
+await broken.close();
+step("with one desk down, the other three still answer");
+
+// 5. All of it in Hindi, the desk's window too.
+const hindi = await open(FAMILY, desktop);
+await hindi.click("#language");
+await hindi.click('[data-id="granddaughter"]');
+await hindi.waitForFunction(() => document.querySelector("#caption").textContent.includes("गुब्बारा"));
+await hindi.click("#ask");
+await shot(hindi, "hindi-agreement");
+await hindi.click('dialog button[value="yes"]');
+await head(hindi, "नदी चिकित्सालय");
+await shot(hindi, "hindi");
+const [window2] = await Promise.all([hindi.waitForEvent("popup"), hindi.click('[data-do="prove"]')]);
+await window2.waitForSelector("form");
+assert.match(await window2.textContent("legend"), /कलाई/);
+await shot(window2, "hindi-questions");
+await window2.close();
+await hindi.waitForSelector(".desks .note");
+step("the whole path in Hindi, and closing the desk's window early is not an error");
+
+// 6. The page's own test.
 await family.click("#run-test");
 await family.waitForSelector("#test-result dl", { timeout: 60_000 });
 await shot(family, "self-test");

@@ -27,7 +27,7 @@ const fill = (text, values) => text.replace(/\{\{([A-Z_]+)\}\}/g, (_, k) => {
 });
 const html = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const module = (name, value) => `// Written by scripts/build.mjs.\nexport const ${name} = ${JSON.stringify(value, null, 2)};\n`;
-const publicFacts = ({ id, code, name, short, network, accent, where, about, open, speaks, bring, special, base }) => ({ id, code, name, short, network, accent, where, about, open, speaks, bring, special, url: `${base}/` });
+const publicFacts = ({ id, code, name, short, network, accent, where, about, open, speaks, bring, special, base, hi }) => ({ id, code, name, short, network, accent, where, about, open, speaks, bring, special, hi, url: `${base}/` });
 
 const HEADERS = (network) => `${["agent-manifest.json", `${network}.network.json`, "links.json", "agent-mcp.json", ".well-known/nsdeploy.json", ".well-known/nsdeploy-agent.json"].map((f) => `/${f}\n  Access-Control-Allow-Origin: *\n`).join("")}/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n`;
 

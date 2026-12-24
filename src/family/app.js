@@ -7,11 +7,12 @@ import { Search, WATCH_EVERY } from "./search.js";
 import { inWords } from "./core/describe.js";
 import { Picker } from "./ui/picker.js";
 import { escapeHtml } from "./ui/labels.js";
-import { getLanguage, setLanguage, t } from "./ui/strings.js";
+import { getLanguage, setLanguage, t, word } from "./ui/strings.js";
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const FIELD_QUESTION = { garment: "What were they wearing?", colour: "What colour was it?", language: "Which language do they speak?", age: "About how old are they?", things: "Were they carrying or wearing anything?", hair: "How is their hair?", headwear: "Was there anything on their head?", marks: "Is there anything people notice about them?" };
+const own = (desk) => (getLanguage() === "hi" ? { ...desk, ...desk.hi } : desk);
 const SAYS = { possible: "Someone here may fit.", no: "Nobody like this here yet.", say_more: "Cannot say yet. One more detail would help.", come_in: "This fits too many people to answer from afar. Please go there in person.", cannot_read: "This desk could not read the description.", down: "This desk did not answer. The others are not affected." };
 
 export class App {
@@ -20,7 +21,6 @@ export class App {
   static example = null;
 
   static start() {
-    App.scene = new Scene($("river"), DESKS);
     App.picker = new Picker($("picker"), { onChange: (value) => { App.stopDressing(); App.search.describe(value); } });
     App.search.addEventListener("change", (e) => App.draw(e.detail));
     $("ask").addEventListener("click", () => App.pressAsk());
@@ -28,7 +28,6 @@ export class App {
     $("answers").addEventListener("click", (e) => App.answerClick(e));
     $("run-test").addEventListener("click", () => App.runTest());
     $("language").addEventListener("click", () => App.switchLanguage());
-    $("desk-links").innerHTML = DESKS.map((d) => `<a href="${d.url}">${escapeHtml(d.name)}</a>`).join("");
     if (localStorage.getItem("diya-language") === "hi") App.switchLanguage();
     App.words();
     App.draw("description");
@@ -41,6 +40,8 @@ export class App {
       el.textContent = t(el.dataset.t);
     }
     $("example-list").innerHTML = EXAMPLES.map((e) => `<button type="button" data-id="${e.id}" aria-pressed="${App.example?.id === e.id}"><b lang="${e.lang}">${e.language}</b><span>${t(e.who)}</span></button>`).join("");
+    $("desk-links").innerHTML = DESKS.map(own).map((d) => `<a href="${d.url}">${escapeHtml(d.name)}</a>`).join("");
+    App.scene = new Scene($("river"), DESKS.map(own));
     App.showHeard();
   }
 
@@ -63,7 +64,7 @@ export class App {
       if (search.answers.size && !search.asking) { search.answers.clear(); search.askedAt = null; }
     }
     App.scene.draw(search);
-    $("caption").textContent = search.description.who ? inWords(search.description) : t("The person appears here as you describe them.");
+    $("caption").textContent = search.description.who ? inWords(search.description, { t, word }) : t("The person appears here as you describe them.");
     $("narrow").textContent = App.narrowing();
     const button = $("ask");
     button.disabled = !search.description.who || search.asking;
@@ -87,18 +88,20 @@ export class App {
       const [id] = [...search.slips.keys()];
       return [t("Go to {desk} now", { desk: App.desk(id).name }), t("Show the slip below. A volunteer will check your ID.")];
     }
-    if (search.answers.size < DESKS.length) return [t("Asking {n} help desks", { n: DESKS.length }), t("Each one is looking in its own register.")];
     const by = (k) => DESKS.filter((d) => search.answers.get(d.id)?.answer === k);
-    const took = t("{n} desks answered in {s} seconds.", { n: DESKS.length - by("down").length, s: search.tookMs < 100 ? t("under 0.1") : (search.tookMs / 1000).toFixed(1) });
+    const waitingFor = DESKS.length - search.answers.size;
+    const took = waitingFor ? t("Still waiting for {n} more.", { n: waitingFor }) : t("{n} desks answered in {s} seconds.", { n: DESKS.length - by("down").length, s: search.tookMs < 100 ? t("under 0.1") : (search.tookMs / 1000).toFixed(1) });
+    // Good news does not wait for a desk that is slow or down.
     const possible = by("possible");
-    if (possible.length) return [possible.length === 1 ? t("{desk} may have someone who fits", { desk: possible[0].name }) : t("{n} desks may have someone who fits", { n: possible.length }), took];
+    if (possible.length) return [possible.length === 1 ? t("{desk} may have someone who fits", { desk: own(possible[0]).name }) : t("{n} desks may have someone who fits", { n: possible.length }), took];
+    if (waitingFor) return [t("Asking {n} help desks", { n: DESKS.length }), t("Each one is looking in its own register.")];
     if (by("say_more").length) return [t("One more detail could settle it"), t(FIELD_QUESTION[search.wanted()] ?? "Add anything else you remember.")];
     if (by("come_in").length) return [t("Please go to a desk in person"), t("This description fits too many people to answer from afar.")];
     if (by("no").length) return [t("Not at these desks yet"), t("People are brought in all day, so this page keeps asking. You can put it in your pocket and walk to the nearest desk.")];
     return [t("No desk could be reached"), t("Check your connection and ask again. In danger, call 112.")];
   }
 
-  static desk(id) { return DESKS.find((d) => d.id === id); }
+  static desk(id) { return own(DESKS.find((d) => d.id === id)); }
 
   static drawAnswers(what) {
     const { search } = App;
@@ -111,16 +114,15 @@ export class App {
     $("bar").hidden = !search.asking && [...search.answers.values()].some((a) => a.answer === "possible");
     if (box.hidden) { App.picker.ask(null); return; }
     const wanted = search.asking ? null : search.wanted();
-    box.innerHTML = `${[...search.slips].map(([id, s]) => App.slip(App.desk(id), s)).join("")}<ul class="desks">${App.inOrder().map((d) => App.deskRow(d)).join("")}</ul>
+    box.innerHTML = `${[...search.slips].map(([id, s]) => App.slip(App.desk(id), s)).join("")}<ul class="desks">${App.inOrder().map((d) => App.deskRow(own(d))).join("")}</ul>
       ${wanted ? `<p class="next"><button type="button" class="quiet" data-do="show">${t("Show me where to add it")}</button> <button type="button" class="link" data-do="nothing-more">${t("That is all we know")}</button></p>` : ""}
       ${search.timer ? `<p class="watch"><i></i>${t("Asking again every {s} seconds while this page is open.", { s: WATCH_EVERY / 1000 })} <button type="button" class="link" data-do="stop">${t("Stop")}</button></p>` : ""}`;
     if (what === "answered") App.picker.ask(wanted);
     if (what === "proved" && search.slips.size) App.top();
   }
 
-  /** Once all have answered, the desk worth going to comes first. */
+  /** The desk worth going to comes first. */
   static inOrder() {
-    if (App.search.asking) return DESKS;
     const rank = (d) => ["possible", "say_more", "come_in"].indexOf(App.search.answers.get(d.id)?.answer) + 1 || 9;
     return [...DESKS].sort((a, b) => rank(a) - rank(b));
   }
@@ -194,9 +196,9 @@ export class App {
   }
 
   /** After the visitor has agreed. The assistant's own request comes here too. */
-  static async askNow() {
+  static async askNow({ fromChat = false } = {}) {
     App.agreed = true;
-    App.top();
+    if (!fromChat) App.top();
     const result = await App.search.ask();
     const answers = [...App.search.answers.values()].map((a) => a.answer);
     if (result.ok && !answers.includes("possible") && answers.includes("no")) App.search.watch();
@@ -210,8 +212,8 @@ export class App {
     dialog.className = "sheet-dialog";
     dialog.setAttribute("aria-labelledby", "consent-title");
     dialog.innerHTML = `<h2 id="consent-title" tabindex="-1" autofocus>${t("Send this to {n} help desks?", { n: DESKS.length })}</h2>
-      <p class="send">${escapeHtml(inWords(search.message()))}</p>
-      <ul>${DESKS.map((d) => `<li><b>${escapeHtml(d.name)}</b><code>${escapeHtml(new URL(d.url).host)}</code></li>`).join("")}</ul>
+      <p class="send">${escapeHtml(inWords(search.message(), { t, word }))}</p>
+      <ul>${DESKS.map(own).map((d) => `<li><b>${escapeHtml(d.name)}</b><code>${escapeHtml(new URL(d.url).host)}</code></li>`).join("")}</ul>
       <p>${t("No name, photo or phone number is sent. If nobody fits yet, the page asks again every {s} seconds. If you add a detail, the same desks get it too. This ends when you close the page.", { s: WATCH_EVERY / 1000 })}</p>
       <details><summary>${t("The exact message")}</summary><pre></pre></details>
       <div class="actions"><button type="button" class="go" value="yes">${t("Send and ask")}</button><button type="button" class="quiet" value="no">${t("Don't send")}</button></div>`;

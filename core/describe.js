@@ -83,16 +83,19 @@ export function specificity(d) {
   return sum;
 }
 
-/** The description as one plain line. It is also the exact text sent to a desk. */
-export function inWords(d, { placed = "last seen at" } = {}) {
-  const parts = [`${WHO[d.who].label}${d.age !== undefined ? `, about ${d.age}` : ""}`];
-  if (d.garment) parts.push(`${d.colour ? `${COLOURS[d.colour].label} ` : ""}${GARMENTS[d.garment].label}`);
-  if (d.headwear) parts.push(`${d.headwearColour ? `${COLOURS[d.headwearColour].label} ` : ""}${HEADWEAR[d.headwear].label}`);
-  if (d.hair) parts.push(HAIR[d.hair].label);
-  for (const t of d.things ?? []) parts.push(THINGS[t].label);
-  for (const m of d.marks ?? []) parts.push(MARKS[m].label);
-  if (d.language) parts.push(`speaks ${LANGUAGES[d.language].label}`);
-  if (d.place) parts.push(`${placed} ${PLACES[d.place].label}`);
-  if (d.minutesAgo !== undefined) parts.push(d.minutesAgo < 60 ? `${d.minutesAgo} min ago` : `about ${Math.round(d.minutesAgo / 60)} h ago`);
+const fillIn = (text, values) => text.replace(/\{(\w)\}/g, (_, k) => values[k]);
+
+/** The description as one plain line. `t` and `word` put it in another language. */
+export function inWords(d, { placed = "last seen at {x}", t = fillIn, word = (_, __, english) => english } = {}) {
+  const say = (table, field, code) => word(field, code, table[code].label);
+  const parts = [`${say(WHO, "who", d.who)}${d.age !== undefined ? `, ${t("about {n}", { n: d.age })}` : ""}`];
+  if (d.garment) parts.push(`${d.colour ? `${say(COLOURS, "colour", d.colour)} ` : ""}${say(GARMENTS, "garment", d.garment)}`);
+  if (d.headwear) parts.push(`${d.headwearColour ? `${say(COLOURS, "colour", d.headwearColour)} ` : ""}${say(HEADWEAR, "headwear", d.headwear)}`);
+  if (d.hair) parts.push(say(HAIR, "hair", d.hair));
+  for (const x of d.things ?? []) parts.push(say(THINGS, "things", x));
+  for (const x of d.marks ?? []) parts.push(say(MARKS, "marks", x));
+  if (d.language) parts.push(t("speaks {x}", { x: say(LANGUAGES, "language", d.language) }));
+  if (d.place) parts.push(t(placed, { x: say(PLACES, "place", d.place) }));
+  if (d.minutesAgo !== undefined) parts.push(d.minutesAgo < 60 ? t("{n} min ago", { n: d.minutesAgo }) : t("about {n} h ago", { n: Math.round(d.minutesAgo / 60) }));
   return parts.join(", ");
 }

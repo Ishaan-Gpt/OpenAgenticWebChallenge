@@ -15,7 +15,7 @@ export function registerActions(actions) {
     availability: "bridge",
     callerOrigins: DESK.claimOrigins,
     confirmsInWindow: true,
-    inputSchema: { type: "object", additionalProperties: false, required: ["ref"], properties: { ref: { type: "string", minLength: 8, maxLength: 80, description: "The ref from search_register." } } },
-    execute: (args, context) => new ClaimWindow(args.ref, context?.callerOrigin).run(),
+    inputSchema: { type: "object", additionalProperties: false, required: ["ref"], properties: { ref: { type: "string", minLength: 8, maxLength: 80, description: "The ref from search_register." }, language: { type: "string", enum: ["en", "hi"], description: "The window's language. English unless the family uses Hindi." } } },
+    execute: (args, context) => new ClaimWindow(args.ref, context?.callerOrigin, args.language).run(),
   });
 }

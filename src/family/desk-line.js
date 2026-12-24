@@ -1,6 +1,7 @@
 // One line to one help desk: its action bridge, which runs on the desk's own origin.
 // The family's page never sees the register. It gets back an answer and nothing else.
 import { ActionBridgeClient } from "./runtime/action-transport.js";
+import { getLanguage } from "./ui/strings.js";
 
 const PROTOCOL = "nsdeploy-actions-v1";
 const WAIT = 12_000;
@@ -71,7 +72,7 @@ export class DeskLine {
     const bridge = new WindowBridge(this.desk.bridge, this.desk.name);
     try {
       await bridge.open(popup);
-      return await bridge.request("execute", { name: "prove_claim", args: { ref }, requestId: crypto.randomUUID(), slyData: {} });
+      return await bridge.request("execute", { name: "prove_claim", args: { ref, language: getLanguage() }, requestId: crypto.randomUUID(), slyData: {} });
     } catch {
       return { ok: false, reason: "The desk's window closed before you finished. You can open it again." };
     } finally {

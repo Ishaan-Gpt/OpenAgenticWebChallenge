@@ -11,6 +11,7 @@
     "build:live": "node scripts/build.mjs --target live",
     "start": "node scripts/build.mjs --target local && node scripts/serve.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
+    "e2e": "node tests/e2e.mjs && node tests/agents.e2e.mjs",
     "bench": "node bench/benchmark.mjs"
   }
 }

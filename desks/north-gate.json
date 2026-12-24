@@ -13,5 +13,6 @@
   "speaks": ["Marathi", "Hindi", "Kannada"],
   "bring": ["Your own ID card"],
   "special": "Our volunteers walk the tent city lanes every hour.",
+  "hi": {"name": "उत्तरी द्वार चौकी", "short": "उत्तरी द्वार", "where": "उत्तरी द्वार के अंदर पीली चौकी, पानी के नलों के पास", "bring": ["अपना पहचान पत्र"]},
   "people": []
 }

@@ -13,6 +13,7 @@
   "speaks": ["Hindi", "Marathi", "English", "Bengali"],
   "bring": ["Your own ID card", "Your bus or train ticket, if you still have it"],
   "special": "We can hold a seat on a later bus while you come.",
+  "hi": {"name": "स्टेशन रोड सहायता केंद्र", "short": "स्टेशन रोड", "where": "बस और रेल अड्डे का बड़ा हॉल, टिकट खिड़कियों के पास", "bring": ["अपना पहचान पत्र", "बस या रेल का टिकट, अगर अब भी पास हो"]},
   "people": [
     {
       "ref": "STN-12",

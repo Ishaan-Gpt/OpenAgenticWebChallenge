@@ -13,6 +13,7 @@
   "speaks": ["Hindi", "Telugu", "Marathi", "English"],
   "bring": ["Your own ID card", "A list of the medicines they take, if any"],
   "special": "A nurse checks every child and every older person who is brought in. We never share health details with other sites.",
+  "hi": {"name": "नदी चिकित्सालय", "short": "नदी चिकित्सालय", "where": "पुराने पुल के पास नीला तंबू", "bring": ["अपना पहचान पत्र", "वे जो दवाइयाँ लेते हैं उनकी सूची, अगर कोई हो"]},
   "people": [
     {
       "ref": "RIVER-31",

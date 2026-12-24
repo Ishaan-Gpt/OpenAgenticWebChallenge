@@ -8,7 +8,7 @@ import { Picker } from "./ui/picker.js";
 
 const $ = (id) => document.getElementById(id);
 const EXAMPLE = { seen: { who: "woman", age: 67, garment: "sari", colour: "green", hair: "bun", things: ["cloth_bag"], language: "marathi" }, heldBack: [{ id: "wrist", answer: "Red thread" }, { id: "calls", answer: "Mummy or Amma" }] };
-const FOUND = { placed: "found near" };
+const FOUND = { placed: "found near {x}" };
 const ago = (m) => (m < 1 ? "just now" : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`);
 
 export class App {

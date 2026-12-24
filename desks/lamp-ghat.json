@@ -13,5 +13,6 @@
   "speaks": ["Hindi", "Marathi", "Gujarati"],
   "bring": ["Your own ID card", "A photo of you together, if you have one"],
   "special": "Dry clothes and tea for people who come out of the river without their bag.",
+  "hi": {"name": "दीप घाट सेवक", "short": "दीप घाट", "where": "नदी किनारे पत्थर की सीढ़ियाँ, बड़े पीतल के दीये के नीचे", "bring": ["अपना पहचान पत्र", "साथ की कोई फ़ोटो, अगर हो"]},
   "people": []
 }

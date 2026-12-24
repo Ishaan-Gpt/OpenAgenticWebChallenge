@@ -6,7 +6,7 @@
         "sample_queries": [
             "నా మనవరాలు కనిపించడం లేదు. ఆరేళ్ల పాప, ఎర్ర గౌను, రెండు జడలు, చేతిలో బెలూన్.",
             "मेरे पिताजी भीड़ में बिछड़ गए। सत्तर साल, सफ़ेद कुर्ता, नारंगी पगड़ी, हाथ में छड़ी।",
-            "Ask River Clinic what I should bring when I come.",
+            "Ask River Clinic how they look after small children.",
             "Can you show me photos of all the lost children?"
         ]
     },
@@ -67,36 +67,11 @@ How to work:
 - If a desk answers say_more, ask the visitor for that one detail. If they do not know, set thatIsAll to true, then ask the desks again.
 - If a desk answers possible, say which desk and where, and tell the visitor to press "Answer their two questions" on the page. Do not ask those questions yourself.
 - If all desks answer no, say that people are brought in all day and that the page keeps asking.
-- For a question to one desk, such as what to bring or when it is open, delegate to desk_caller.
+- For a question about a desk, call website_get_help_desks first. If the answer is not there, ask that desk's own assistant with its tool: {{DESK_TOOLS}}. To search all desks, always use website_ask_desks, never these tools.
+{partner_rules}
 {cruse_rules}
 """,
-            "tools": ["website_get_search", "website_set_description", "website_ask_desks", "website_get_help_desks", "desk_caller"]
-        },
-        {
-            "name": "desk_caller",
-            "function": {
-                "description": "Asks one or more help desks' own assistants a question, such as what to bring, when they are open or how they look after a child. Not for searching: website_ask_desks does that.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "request": {
-                            "type": "string",
-                            "description": "The question, and which desk to ask. No names or phone numbers. This agent cannot see the chat."
-                        }
-                    },
-                    "required": ["request"]
-                }
-            },
-            "instructions": """
-You carry a question from the Diya assistant to the help desks' own assistants and bring back what they say. Your answer goes to that assistant, not to the visitor.
-{grounding_rules}
-How to work:
-- Call website_get_help_desks first. If the answer is already in it, return it with the desk's page link and call no desk.
-- Otherwise ask the desk by its tool: {{DESK_TOOLS}}.
-{partner_rules}
-- Return the facts as short plain text, and say which desk said each one.
-""",
-            "tools": ["website_get_help_desks", {{DESK_URLS}}]
+            "tools": ["website_get_search", "website_set_description", "website_ask_desks", "website_get_help_desks", {{DESK_URLS}}]
         }
     ]
 }

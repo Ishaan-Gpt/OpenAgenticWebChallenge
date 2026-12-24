@@ -64,7 +64,6 @@ export class Search extends EventTarget {
     const message = this.message();
     if (!quietly) this.answers.clear();
     this.#changed(quietly ? "watching" : "asking");
-    const began = performance.now();
     await Promise.all(this.lines.map(async (line) => {
       const before = this.answers.get(line.desk.id);
       const got = await line.ask(message);
@@ -73,7 +72,7 @@ export class Search extends EventTarget {
       this.answers.set(line.desk.id, { ...got, fresh: got.answer === "possible" && before?.answer !== "possible" });
       this.#changed("answer");
     }));
-    this.tookMs = Math.round(performance.now() - began);
+    this.tookMs = Math.max(0, ...[...this.answers.values()].filter((a) => a.answer !== "down").map((a) => a.ms));
     this.asking = false;
     this.askedAt = Date.now();
     this.#changed("answered");

@@ -24,6 +24,6 @@ export function registerActions(actions) {
     description: "Send the description on the page to all the help desks at once and return their answers. The browser shows the visitor the exact message and every desk, and asks them to agree, so do not ask again in chat. Call it once the visitor has seen the description. Needs set_description first.",
     effect: "irreversible",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => App.askNow(),
+    execute: () => App.askNow({ fromChat: true }),
   });
 }

@@ -74,6 +74,7 @@ export function runWorlds({ seeds, desks = 4, perDesk = 150, families = null }) 
     tally,
     ms: performance.now() - began,
     found: tally.right / (tally.searches - tally.comeIn),
+    comeIn: tally.comeIn / tally.searches,
     falseHope: tally.falseHope / tally.absent,
     strangers: tally.fishing,
     strangersThrough: tally.guessedIn,

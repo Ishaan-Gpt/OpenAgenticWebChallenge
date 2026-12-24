@@ -84,7 +84,7 @@ export function specificity(d) {
 }
 
 /** The description as one plain line. It is also the exact text sent to a desk. */
-export function inWords(d) {
+export function inWords(d, { placed = "last seen at" } = {}) {
   const parts = [`${WHO[d.who].label}${d.age !== undefined ? `, about ${d.age}` : ""}`];
   if (d.garment) parts.push(`${d.colour ? `${COLOURS[d.colour].label} ` : ""}${GARMENTS[d.garment].label}`);
   if (d.headwear) parts.push(`${d.headwearColour ? `${COLOURS[d.headwearColour].label} ` : ""}${HEADWEAR[d.headwear].label}`);
@@ -92,7 +92,7 @@ export function inWords(d) {
   for (const t of d.things ?? []) parts.push(THINGS[t].label);
   for (const m of d.marks ?? []) parts.push(MARKS[m].label);
   if (d.language) parts.push(`speaks ${LANGUAGES[d.language].label}`);
-  if (d.place) parts.push(`last seen at ${PLACES[d.place].label}`);
+  if (d.place) parts.push(`${placed} ${PLACES[d.place].label}`);
   if (d.minutesAgo !== undefined) parts.push(d.minutesAgo < 60 ? `${d.minutesAgo} min ago` : `about ${Math.round(d.minutesAgo / 60)} h ago`);
   return parts.join(", ");
 }

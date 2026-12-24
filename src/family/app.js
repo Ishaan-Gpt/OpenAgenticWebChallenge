@@ -235,7 +235,7 @@ export class App {
     const r = runWorlds({ seeds: [seed, seed + 1], desks: 4, perDesk: 100, families: 200 });
     const pc = (x) => `${(100 * x).toFixed(1)}%`;
     out.innerHTML = `<dl><div><dt>${pc(r.found)}</dt><dd>${t("were found at the desk that had them")}</dd></div><div><dt>${pc(r.falseHope)}</dt><dd>${t("were told “possible” when the person was at no desk")}</dd></div><div><dt>${r.strangersThrough} / ${r.strangers}</dt><dd>${t("strangers who made up a child also guessed the held-back answers")}</dd></div></dl>
-      <p class="fine">${t("Made-up people, seed {seed}, {s} seconds on this device. New people every time you press it.", { seed, s: (r.ms / 1000).toFixed(1) })}</p>`;
+      <p class="fine">${t("Made-up people, seed {seed}, {s} seconds on this device. New people every time you press it. {c} said too little and were told to come in person: they are not in the first number.", { c: pc(r.comeIn), seed, s: (r.ms / 1000).toFixed(1) })}</p>`;
     button.disabled = false;
   }
 }

@@ -90,9 +90,10 @@ export class DeskApi {
     return ++c.n > SERVER_LIMITS.perCaller;
   }
 
-  /** `caller` is whatever tells callers apart, such as a hash of their address. It is not stored. */
-  async handle(request, caller = "") {
+  /** `address` tells callers apart. Only a keyed hash of it is kept, for the wrong tries. */
+  async handle(request, address = "") {
     await this.ready;
+    const caller = await this.#sign("caller", address);
     const route = `${request.method} ${new URL(request.url).pathname.replace(/^.*\/api\//, "")}`;
     // A browser always says where a request comes from. Only this desk's own pages may ask:
     // the family site reaches the desk through its action bridge, which runs on this origin.

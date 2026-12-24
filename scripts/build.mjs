@@ -62,7 +62,24 @@ function site(id, source, network, { values, textFiles, bridge, extra }) {
     console.error(`${id}:\n${error.stdout}\n${error.stderr}`);
     process.exit(1);
   }
+  deployFiles(id, id === "family" ? null : id);
   console.log(`built ${id.padEnd(13)} ${network}`);
+}
+
+/** What `npx wrangler deploy` needs, in dist/<target>-deploy/<site>/. */
+function deployFiles(id, desk) {
+  const dir = join(ROOT, "dist", `${TARGET}-deploy`, id);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "worker.js"), desk
+    ? `import desk from "../../../desks/${desk}.json";\nimport { makeDesk, site } from "../../../server/worker.js";\nexport const Desk = makeDesk(desk);\nexport default site;\n`
+    : `export { site as default } from "../../../server/worker.js";\n`);
+  writeFileSync(join(dir, "wrangler.json"), `${JSON.stringify({
+    name: desk ? `diya-${id}` : "diya-family",
+    main: "worker.js",
+    compatibility_date: "2026-11-01",
+    assets: { directory: `../../${TARGET}/${id}`, binding: "ASSETS", html_handling: "none", not_found_handling: "none" },
+    ...(desk ? { durable_objects: { bindings: [{ name: "DESK", class_name: "Desk" }] }, migrations: [{ tag: "v1", new_sqlite_classes: ["Desk"] }] } : {}),
+  }, null, 2)}\n`);
 }
 
 site("family", "src/family", "diya", {
@@ -76,7 +93,7 @@ site("family", "src/family", "diya", {
   },
   extra: (out) => {
     writeFileSync(join(out, "desks.js"), module("DESKS", desks.map((d) => ({ ...publicFacts(d), bridge: `${d.base}/bridge/action-bridge.html`, networkUrl: `${d.base}/${d.network}` }))));
-    mkdirSync(join(out, "bench"));
+    mkdirSync(join(out, "bench"), { recursive: true });
     for (const f of ["worlds.js", "people.js"]) cpSync(join(ROOT, "bench", f), join(out, "bench", f));
   },
 });

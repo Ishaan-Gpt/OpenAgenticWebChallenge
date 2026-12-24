@@ -8,6 +8,7 @@ import { Picker } from "./ui/picker.js";
 
 const $ = (id) => document.getElementById(id);
 const EXAMPLE = { seen: { who: "woman", age: 67, garment: "sari", colour: "green", hair: "bun", things: ["cloth_bag"], language: "marathi" }, heldBack: [{ id: "wrist", answer: "Red thread" }, { id: "calls", answer: "Mummy or Amma" }] };
+const FOUND = { placed: "found near" };
 const ago = (m) => (m < 1 ? "just now" : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`);
 
 export class App {
@@ -51,7 +52,7 @@ export class App {
     if (heldBack) App.held = heldBack;
     if (JSON.stringify(App.picker.value) !== JSON.stringify(App.seen)) App.picker.show(App.seen);
     $("drawing").innerHTML = figure(App.seen);
-    $("words").textContent = App.seen.who ? inWords(App.seen) : "The person appears here as you tap.";
+    $("words").textContent = App.seen.who ? inWords(App.seen, FOUND) : "The person appears here as you tap.";
     $("found-done").textContent = "";
     App.drawHeld();
     return { ok: true, form: App.state() };
@@ -71,7 +72,7 @@ export class App {
   }
 
   static state() {
-    return { person: App.seen.who ? inWords(App.seen) : "Nobody described yet", codes: App.seen, heldBackChosen: App.held.every((h) => h.answer), readyToSave: App.canSave().ok };
+    return { person: App.seen.who ? inWords(App.seen, FOUND) : "Nobody described yet", codes: App.seen, heldBackChosen: App.held.every((h) => h.answer), readyToSave: App.canSave().ok };
   }
 
   static canSave() {
@@ -91,7 +92,7 @@ export class App {
     const dialog = document.createElement("dialog");
     dialog.className = "sheet-dialog";
     dialog.setAttribute("aria-labelledby", "save-title");
-    dialog.innerHTML = `<h2 id="save-title" tabindex="-1" autofocus>Put this person in our register?</h2><p class="send">${escapeHtml(inWords(App.seen))}</p>
+    dialog.innerHTML = `<h2 id="save-title" tabindex="-1" autofocus>Put this person in our register?</h2><p class="send">${escapeHtml(inWords(App.seen, FOUND))}</p>
       <p>From now on, a family that describes someone like this is told “possible”. The two held-back answers stay here.</p>
       <div class="actions"><button type="button" class="go" value="yes">Put them in</button><button type="button" class="quiet" value="no">Go back</button></div>`;
     document.body.append(dialog);
@@ -120,7 +121,7 @@ export class App {
       $("pin").hidden = true;
       $("care-note").hidden = !demo;
       people.sort((a, b) => a.minutesAgo - b.minutesAgo);
-      $("people").innerHTML = people.map((p) => `<li${p.ref === newest ? ' class="new"' : ""}>${figure(p.seen)}<div><b>${escapeHtml(p.ref)}</b> <span>${ago(p.minutesAgo)}</span><p>${escapeHtml(inWords(p.seen))}</p>
+      $("people").innerHTML = people.map((p) => `<li${p.ref === newest ? ' class="new"' : ""}>${figure(p.seen)}<div><b>${escapeHtml(p.ref)}</b> <span>${ago(p.minutesAgo)}</span><p>${escapeHtml(inWords(p.seen, FOUND))}</p>
         <details><summary>Held back</summary>${p.heldBack.map((h) => `<p>${escapeHtml(h.ask)} <b>${escapeHtml(h.answer)}</b></p>`).join("")}</details>${/-\d+-\d+$/.test(p.ref) ? `<button type="button" class="link" data-close="${escapeHtml(p.ref)}">Reunited: close this record</button>` : ""}</div></li>`).join("");
     } catch (error) {
       $("pin").hidden = error.status !== 401;

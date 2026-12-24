@@ -1,0 +1,4 @@
+{
+  "family": "http://127.0.0.1:8080",
+  "desks": { "lamp-ghat": "http://localhost:8081", "river-clinic": "http://localhost:8082", "station-road": "http://localhost:8083", "north-gate": "http://localhost:8084" }
+}

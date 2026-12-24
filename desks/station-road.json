@@ -1,0 +1,24 @@
+{
+  "id": "station-road",
+  "code": "STN",
+  "name": "Station Road Help Desk",
+  "short": "Station Road",
+  "network": "station_road_desk",
+  "seed": 93,
+  "port": 8083,
+  "accent": "#3a3f8f",
+  "where": "Main hall of the bus and train stand, next to the ticket windows",
+  "about": "A travellers' desk. People who miss their group often walk back to where they arrived, so they come to us.",
+  "open": "5 in the morning to midnight",
+  "speaks": ["Hindi", "Marathi", "English", "Bengali"],
+  "bring": ["Your own ID card", "Your bus or train ticket, if you still have it"],
+  "special": "We can hold a seat on a later bus while you come.",
+  "people": [
+    {
+      "ref": "STN-12",
+      "minutesAgo": 40,
+      "seen": { "who": "man", "age": 72, "garment": "kurta", "colour": "white", "headwear": "turban", "headwearColour": "orange", "things": ["spectacles", "walking_stick"], "marks": ["moustache"], "language": "hindi", "place": "station_road" },
+      "heldBack": [{ "id": "pocket", "answer": "A phone number on paper" }, { "id": "wrist", "answer": "Watch" }]
+    }
+  ]
+}

@@ -160,7 +160,7 @@ function extras(b, d, limb) {
   if (has("bangles")) for (const [hx, hy, s] of [[lx, ly, 1], [rx, ry, -1]]) out.push(`<g stroke-width="2.6" fill="none"><path d="M${hx + s * 7} ${hy - 12}l${-s * 12} -4" stroke="#d63a67"/><path d="M${hx + s * 8} ${hy - 17}l${-s * 12} -4" stroke="#e2b13c"/><path d="M${hx + s * 9} ${hy - 22}l${-s * 12} -4" stroke="#2f9b67"/></g>`);
   if (has("henna")) for (const [hx, hy] of [[lx, ly], [rx, ry]]) out.push(`<g fill="#5b1f14"><circle cx="${hx}" cy="${hy}" r="2.6"/><circle cx="${hx - 4}" cy="${hy - 3}" r="1.3"/><circle cx="${hx + 4}" cy="${hy - 3}" r="1.3"/><circle cx="${hx}" cy="${hy + 5}" r="1.3"/><circle cx="${hx}" cy="${hy - 6}" r="1.3"/></g>`);
   if (has("tattoo")) out.push(`<path d="M${rx - 5} ${ry - 26}l3 5 5-1-3 4 3 4-5-1-3 4-1-5-5-1 5-3z" fill="#22405f"/>`);
-  if (has("bandage")) out.push(`<g transform="rotate(-14 ${lx} ${ly - 24})"><rect x="${lx - 8}" y="${ly - 32}" width="20" height="14" rx="3" fill="#fffdf6" stroke="#cbbfa8"/><path d="M${lx + 2} ${ly - 29}v8M${lx - 2} ${ly - 25}h8" stroke="#d6322c" stroke-width="2.4"/></g>`);
+  if (has("bandage")) out.push(`<g transform="rotate(-14 ${lx} ${ly - 24})"><rect x="${lx - 8}" y="${ly - 32}" width="20" height="14" rx="3" fill="#fffdf6" stroke="#cbbfa8"/><path d="M${lx - 3} ${ly - 32}v14M${lx + 7} ${ly - 32}v14" stroke="#cbbfa8" stroke-width="1.6"/></g>`);
   const gap = b.leg * 0.72;
   if (has("anklets")) out.push(`<g stroke="#f3f5f7" stroke-width="3.6" fill="none"><path d="M${X - gap - b.leg / 2 - 2} ${b.foot - 14}h${b.leg + 4}M${X + gap - b.leg / 2 - 2} ${b.foot - 14}h${b.leg + 4}"/></g><g fill="#c7ced6">${[-1, 1].map((s) => [-5, 0, 5].map((o) => `<circle cx="${X + s * gap + o}" cy="${b.foot - 10}" r="1.9"/>`).join("")).join("")}</g>`);
   if (has("limp")) out.push(`<path d="M${X + gap + 20} ${b.foot + 2}q7-8 0-16M${X + gap + 28} ${b.foot + 4}q10-11 0-22" stroke="#d6322c" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
@@ -182,14 +182,14 @@ function extras(b, d, limb) {
 }
 
 /** The figure as SVG markup. Every value comes from the closed vocabulary, never from free text. */
-export function figure(d = {}) {
+export function figure(d = {}, view = "0 0 240 356") {
   const b = build(d);
   const limb = limbs(b, d);
   const h = hair(b, d);
   const w = headwear(b, d);
   const e = extras(b, d, limb);
   const neck = `<path d="M${X} ${b.head + b.r - 6}V${b.sh + 4}" stroke="${d.who ? SKIN_DARK : PAPER}" stroke-width="17"/>`;
-  return `<svg viewBox="0 0 240 356" role="img" aria-label="${inWordsLabel(d)}" xmlns="http://www.w3.org/2000/svg">
+  return `<svg viewBox="${view}" role="img" aria-label="${inWordsLabel(d)}" xmlns="http://www.w3.org/2000/svg">
     <ellipse cx="${X}" cy="${b.foot + 5}" rx="58" ry="8" fill="#0b1a2a" opacity=".28"/>
     ${e.back}${w.back}${h.back}${legs(b, d)}${neck}${garment(b, d)}${limb.arms}${face(b, d)}${h.front}${w.front}${h.over ?? ""}${e.front}</svg>`;
 }

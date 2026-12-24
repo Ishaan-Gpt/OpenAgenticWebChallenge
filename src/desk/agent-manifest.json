@@ -1,0 +1,75 @@
+{
+  "brand": "{{NAME}}",
+  "networks": [
+    {
+      "name": "{{NETWORK}}",
+      "front_man": "{{FRONT}}",
+      "hocon": "./{{NETWORK}}.network.json",
+      "description": "Ask {{NAME}} about the desk, or whether someone who fits a description is here.",
+      "tags": [
+        "agentified-website",
+        "help-desk"
+      ],
+      "sample_queries": []
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "{{NETWORK}}",
+    "front_man": "{{FRONT}}",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d2b5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "{{NETWORK}}",
+        "front_man": "{{FRONT}}",
+        "aliases": [
+          "{{NETWORK}}",
+          "{{FRONT}}"
+        ],
+        "url": "{{NETWORK}}"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_facts",
+      "search_register",
+      "prove_claim",
+      "fill_found_form",
+      "register_found_person"
+    ]
+  }
+}

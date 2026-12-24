@@ -93,6 +93,6 @@ export function inWords(d) {
   for (const m of d.marks ?? []) parts.push(MARKS[m].label);
   if (d.language) parts.push(`speaks ${LANGUAGES[d.language].label}`);
   if (d.place) parts.push(`last seen at ${PLACES[d.place].label}`);
-  if (d.minutesAgo !== undefined) parts.push(`${d.minutesAgo} min ago`);
+  if (d.minutesAgo !== undefined) parts.push(d.minutesAgo < 60 ? `${d.minutesAgo} min ago` : `about ${Math.round(d.minutesAgo / 60)} h ago`);
   return parts.join(", ");
 }

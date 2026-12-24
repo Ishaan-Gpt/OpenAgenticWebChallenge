@@ -1,0 +1,74 @@
+{
+  "brand": "Diya",
+  "networks": [
+    {
+      "name": "diya",
+      "front_man": "diya_guide",
+      "hocon": "./diya.network.json",
+      "description": "Tell me who you lost, in any language. I ask every help desk at once.",
+      "tags": [
+        "agentified-website",
+        "lost-and-found-people"
+      ],
+      "sample_queries": []
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls the help desks in allowed_peers, each only after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "diya",
+    "front_man": "diya_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d2b5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "diya",
+        "front_man": "diya_guide",
+        "aliases": [
+          "diya",
+          "diya_guide"
+        ],
+        "url": "diya"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_help_desks",
+      "get_search",
+      "set_description",
+      "ask_desks"
+    ]
+  }
+}

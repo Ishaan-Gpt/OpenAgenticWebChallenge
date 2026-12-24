@@ -1,0 +1,17 @@
+{
+  "id": "north-gate",
+  "code": "GATE",
+  "name": "North Gate Post",
+  "short": "North Gate",
+  "network": "north_gate_desk",
+  "seed": 118,
+  "port": 8084,
+  "accent": "#7a2440",
+  "where": "Yellow booth inside the North Gate, by the water taps",
+  "about": "A small post at the busiest exit. We stop children and older people who are leaving alone.",
+  "open": "4 in the morning to 11 at night",
+  "speaks": ["Marathi", "Hindi", "Kannada"],
+  "bring": ["Your own ID card"],
+  "special": "Our volunteers walk the tent city lanes every hour.",
+  "people": []
+}

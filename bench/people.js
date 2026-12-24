@@ -1,6 +1,7 @@
 // Makes up people and the way relatives describe them. All of it is synthetic.
 import { WHO, COLOURS, GARMENTS, HAIR, HEADWEAR, THINGS, MARKS, LANGUAGES, PLACES, LIMITS } from "../core/vocab.js";
 import { ageSpread } from "../core/describe.js";
+import { HELD_BACK } from "../core/heldback.js";
 
 /** A small seeded random source, so every run gives the same people. */
 export function random(seed) {
@@ -81,17 +82,11 @@ export function told(rnd, p, slip = { near: 0.15, wrong: 0.05, forget: 0.15, thi
   return d;
 }
 
-const HELD_BACK = [
-  { ask: "What is on their wrist?", options: ["Red thread", "Black thread", "Watch", "Paper band", "Nothing", "Steel bangle"] },
-  { ask: "What is on their feet?", options: ["Bare feet", "Blue slippers", "White shoes", "Brown sandals", "Red slippers", "Black shoes"] },
-  { ask: "What is in their pocket or bag?", options: ["A photo", "Sweets", "A phone number on paper", "Coins", "A handkerchief", "Nothing"] },
-];
-
 /** A desk's record: what a volunteer noted, plus two details the desk never shares. */
 export function record(rnd, p, ref, minutesAgo) {
   const seen = told(rnd, p, { near: 0.08, wrong: 0.02, forget: 0.05, thing: 0.12 });
-  const first = Math.floor(rnd() * HELD_BACK.length);
-  const heldBack = [HELD_BACK[first], HELD_BACK[(first + 1) % HELD_BACK.length]].map((q) => ({ ...q, answer: q.options[Math.floor(rnd() * q.options.length)] }));
+  const first = Math.floor(rnd() * 3);
+  const heldBack = [HELD_BACK[first], HELD_BACK[(first + 1) % 3]].map((q) => ({ ...q, answer: q.options[Math.floor(rnd() * q.options.length)] }));
   return { ref, seen, minutesAgo, heldBack };
 }
 

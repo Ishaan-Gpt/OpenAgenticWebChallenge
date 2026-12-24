@@ -12,14 +12,28 @@ export const RULES = {
   unsureAt: 5, // from here to possibleAt, one more detail can settle it
   settleAt: 6.5, // enough once the family has told everything they know
   needBits: { adult: 11, child: 14 }, // below this, a description fits too many people
-  attempts: 2,
+  attempts: 2, // wrong tries per caller, then come in person
+  attemptsReset: 30 * 60_000,
 };
 
 export class Register {
-  constructor(desk, records) {
+  constructor(desk, records, now = Date.now) {
     this.desk = desk;
     this.records = [...records];
+    this.now = now;
     this.failed = new Map();
+  }
+
+  #tries(ref, caller) {
+    const key = `${ref}|${caller}`;
+    const seen = this.failed.get(key);
+    if (seen && this.now() - seen.at > RULES.attemptsReset) this.failed.delete(key);
+    return this.failed.get(key)?.count ?? 0;
+  }
+
+  add(record) {
+    this.records.push(record);
+    return record;
   }
 
   search(input) {
@@ -46,20 +60,20 @@ export class Register {
   }
 
   /** The held-back questions for a possible match. The right answers stay here. */
-  questions(ref) {
+  questions(ref, caller = "") {
     const record = this.records.find((r) => r.ref === ref && !r.reunited);
-    if (!record || (this.failed.get(ref) ?? 0) >= RULES.attempts) return null;
+    if (!record || this.#tries(ref, caller) >= RULES.attempts) return null;
     return record.heldBack.map(({ ask, options }) => ({ ask, options }));
   }
 
-  claim(ref, answers) {
+  claim(ref, answers, caller = "") {
     const record = this.records.find((r) => r.ref === ref && !r.reunited);
     if (!record) return { ok: false, reason: "This desk does not know that reference." };
-    const used = this.failed.get(ref) ?? 0;
+    const used = this.#tries(ref, caller);
     if (used >= RULES.attempts) return { ok: false, final: true, reason: "No more tries here. Please come to the desk in person with an ID." };
     const right = record.heldBack.every((q, i) => answers?.[i] === q.answer);
     if (!right) {
-      this.failed.set(ref, used + 1);
+      this.failed.set(`${ref}|${caller}`, { count: used + 1, at: this.now() });
       const final = used + 1 >= RULES.attempts;
       return { ok: false, final, reason: final ? "That does not match. Please come to the desk in person with an ID." : "That does not match what we see. You can try once more." };
     }

@@ -1,0 +1,24 @@
+{
+  "id": "river-clinic",
+  "code": "RIVER",
+  "name": "River Clinic",
+  "short": "River Clinic",
+  "network": "river_clinic_desk",
+  "seed": 72,
+  "port": 8082,
+  "accent": "#0f5f6b",
+  "where": "Blue tent beside the Old Bridge",
+  "about": "A first-aid tent. We look after lost people who are hurt, ill or very young until their family comes.",
+  "open": "Day and night",
+  "speaks": ["Hindi", "Telugu", "Marathi", "English"],
+  "bring": ["Your own ID card", "A list of the medicines they take, if any"],
+  "special": "A nurse checks every child and every older person who is brought in. We never share health details with other sites.",
+  "people": [
+    {
+      "ref": "RIVER-31",
+      "minutesAgo": 25,
+      "seen": { "who": "girl", "age": 6, "garment": "frock", "colour": "red", "hair": "two_plaits", "things": ["anklets", "balloon"], "language": "telugu", "place": "old_bridge" },
+      "heldBack": [{ "id": "wrist", "answer": "Black thread" }, { "id": "feet", "answer": "Bare feet" }]
+    }
+  ]
+}

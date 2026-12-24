@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diya: find someone you lost in the crowd</title>
+  <meta name="description" content="Describe the person you lost, in any language. Every help desk nearby checks its own register and answers only possible or no.">
+  <meta name="theme-color" content="#14304a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#paper">Skip to the form</a>
+  <div class="scene" id="scene" aria-label="Drawing of the person you described">
+    <div id="river"></div>
+    <header>
+      <a class="brand" href="./" aria-label="Diya, start again"><svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1q11 13 0 23q-11-10 0-23z" fill="#ffc044"/><path d="M1 22q16 15 32 0q-2 16-16 16q-14 0-16-16z" fill="#c2602f"/></svg>Diya</a>
+      <button type="button" class="language" id="language" lang="hi">हिन्दी</button>
+    </header>
+    <div class="caption" id="caption" aria-live="polite"></div>
+  </div>
+
+  <main class="paper" id="paper">
+    <p class="demo" data-t>Demonstration. The desks and everyone in them are made up.</p>
+    <section id="ask-head">
+      <h1 id="headline" tabindex="-1"></h1>
+      <p class="lead" id="lead"></p>
+    </section>
+
+    <section id="answers" hidden aria-live="polite"></section>
+
+    <section id="examples">
+      <h2 class="small" data-t>Try it with a recorded family</h2>
+      <div class="examples" id="example-list"></div>
+      <div id="heard" hidden></div>
+    </section>
+
+    <section id="describe" aria-label="Describe the person">
+      <div id="picker"></div>
+    </section>
+
+    <div class="bar" id="bar">
+      <button type="button" class="go" id="ask"></button>
+      <p id="narrow"></p>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" data-t>Or say it in your own words</h2>
+      <p data-t>Write in any language. The assistant fills in the description above, and you can correct it by tapping. It can also ask a desk a question for you.</p>
+      <p class="fine" data-t>The assistant needs your own AI key. What you write goes to the AI provider you choose below. The desks get only the description, and only after you agree.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div class="speak" id="speak" hidden>
+        <button type="button" class="quiet" id="mic"></button>
+        <label><span class="sr">Language you will speak</span><select id="mic-language"></select></label>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2 data-t>What each side knows</h2>
+      <div class="sides">
+        <div><h3 data-t>You send</h3><p data-t>The description, in codes from one short list: about 6, red frock, two plaits. Never a name, a photo or a phone number.</p></div>
+        <div><h3 data-t>A desk answers</h3><p data-t>Possible, no, or tell me one more thing. Never who is there, how many, or what it noticed about them.</p></div>
+        <div><h3 data-t>Then you prove it</h3><p data-t>The desk asks two things it kept back. Right answers give you a slip. A volunteer still checks your ID before anyone goes home.</p></div>
+      </div>
+      <p data-t>An AI model only turns your words into the list. Plain code compares the lists, the same way every time, and people decide the rest.</p>
+    </section>
+
+    <section class="proof" aria-labelledby="proof-heading">
+      <h2 id="proof-heading" data-t>Check how often it is right</h2>
+      <p data-t>This runs the same code the desks run, on 400 made-up families with bad memories, in your browser.</p>
+      <button type="button" class="quiet" id="run-test" data-t>Lose 400 people and look for them</button>
+      <div id="test-result" aria-live="polite"></div>
+    </section>
+
+    <footer>
+      <p data-t>In real danger in India, call 112. For a child, call 1098.</p>
+      <p><span data-t>Any temple, fair or festival can run its own desk:</span> <a href="https://github.com/Ishaan-Gpt/OpenAgenticWebChallenge" data-t>get the code</a></p>
+      <p id="desk-links"></p>
+    </footer>
+  </main>
+</body>
+</html>

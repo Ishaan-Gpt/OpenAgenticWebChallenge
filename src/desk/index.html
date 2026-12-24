@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}: help desk for people separated in a crowd</title>
+  <meta name="description" content="{{ABOUT}}">
+  <meta name="theme-color" content="{{ACCENT}}">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui/base.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body style="--accent: {{ACCENT}}">
+  <header class="band">
+    <p id="where">{{WHERE}}</p>
+    <h1>{{NAME}}</h1>
+    <p class="about" id="about">{{ABOUT}}</p>
+    <dl>
+      <div><dt>Open</dt><dd>{{OPEN}}</dd></div>
+      <div><dt>We speak</dt><dd>{{SPEAKS}}</dd></div>
+      <div><dt>Bring</dt><dd>{{BRING}}</dd></div>
+    </dl>
+    <a class="to-family" href="{{FAMILY_URL}}">Looking for someone? Ask every desk at once on Diya</a>
+  </header>
+  <main>
+    <p class="demo">Demonstration. This desk and everyone in its register are made up. Please don't enter a real person: entries here go away after an hour.</p>
+
+    <section id="found">
+      <h2>We found someone</h2>
+      <p>For volunteers. Tap what you see. The person stays in this desk's own register, and other sites can only ask “is someone like this here?”.</p>
+      <p><button type="button" class="quiet" id="example">Fill in an example: a grandmother in a green sari</button></p>
+      <div class="found">
+        <div class="drawing"><div id="drawing"></div><p id="words"></p></div>
+        <div>
+          <div id="picker"></div>
+          <fieldset class="held">
+            <legend>Hold back two things</legend>
+            <p>Only the real family should know these. We never share them. Families choose the answers from a list.</p>
+            <div id="held"></div>
+          </fieldset>
+          <p id="found-problem" class="problem" role="alert" hidden></p>
+          <button type="button" class="go" id="save">Put them in our register</button>
+          <p id="found-done" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <h2>In our care now</h2>
+      <p id="care-note">Only volunteers see this list. It is open here because everyone in it is made up.</p>
+      <form id="pin" hidden><label>Desk PIN <input name="pin" inputmode="numeric" autocomplete="off" required></label> <button class="quiet">Open the register</button></form>
+      <ul class="people" id="people"></ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask this desk</h2>
+      <p>Ask where we are or what to bring, check whether someone who fits a description may be here, or tell it about a person you found. Write in any language.</p>
+      <p class="fine">The assistant needs your own AI key. What you write goes to the AI provider you choose below. It cannot read the register: it can only ask the same question any family can.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+    <footer><p>In real danger in India, call 112. For a child, call 1098.</p><p>Run a desk like this for your own event: <a href="https://github.com/Ishaan-Gpt/OpenAgenticWebChallenge">get the code</a></p></footer>
+  </main>
+</body>
+</html>

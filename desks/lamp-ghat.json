@@ -1,0 +1,17 @@
+{
+  "id": "lamp-ghat",
+  "code": "LAMP",
+  "name": "Lamp Ghat Volunteers",
+  "short": "Lamp Ghat",
+  "network": "lamp_ghat_desk",
+  "seed": 41,
+  "port": 8081,
+  "accent": "#8a4b14",
+  "where": "Stone steps by the river, under the big brass lamp",
+  "about": "A volunteer post by the bathing steps. We sit with people who lost their group in the water crowd.",
+  "open": "Day and night on bathing days",
+  "speaks": ["Hindi", "Marathi", "Gujarati"],
+  "bring": ["Your own ID card", "A photo of you together, if you have one"],
+  "special": "Dry clothes and tea for people who come out of the river without their bag.",
+  "people": []
+}

@@ -1,0 +1,9 @@
+{
+  "family": "https://diya-family.YOUR-NAME.workers.dev",
+  "desks": {
+    "lamp-ghat": "https://diya-lamp-ghat.YOUR-NAME.workers.dev",
+    "river-clinic": "https://diya-river-clinic.YOUR-NAME.workers.dev",
+    "station-road": "https://diya-station-road.YOUR-NAME.workers.dev",
+    "north-gate": "https://diya-north-gate.YOUR-NAME.workers.dev"
+  }
+}

@@ -78,3 +78,12 @@ test("only a caller who was told 'possible' can try the questions, and tries sur
   assert.equal((await call(api, "POST", "claim", { ref, answers })).final, true);
   assert.equal((await call(api, "POST", "claim", { ref, answers }, {}, "b")).ok, true);
 });
+
+test("a right answer clears that family's earlier wrong try", async () => {
+  const clinic = open(DESKS.find((d) => d.id === "river-clinic"));
+  const { ref } = await call(clinic, "POST", "search", { description: EXAMPLES[0].description });
+  for (let i = 0; i < 3; i++) {
+    assert.equal((await call(clinic, "POST", "claim", { ref, answers: ["Watch", "Bare feet"] })).final, false);
+    assert.equal((await call(clinic, "POST", "claim", { ref, answers: ["Black thread", "Bare feet"] })).ok, true);
+  }
+});

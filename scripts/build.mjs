@@ -13,7 +13,7 @@ const OUT = join(ROOT, "dist", TARGET);
 const read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
 const sitesFile = `desks/sites.${TARGET}.json`;
 if (!existsSync(join(ROOT, sitesFile))) {
-  console.error(`${sitesFile} is missing. Copy desks/sites.local.json and put in each site's https origin.`);
+  console.error(`${sitesFile} is missing. Copy desks/sites.live.example.json to it and put in each site's https origin.`);
   process.exit(1);
 }
 const sites = JSON.parse(read(sitesFile));

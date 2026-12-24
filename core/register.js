@@ -77,6 +77,7 @@ export class Register {
       const final = used + 1 >= RULES.attempts;
       return { ok: false, final, reason: final ? "That does not match. Please come to the desk in person with an ID." : "That does not match what we see. You can try once more." };
     }
+    this.failed.delete(`${ref}|${caller}`);
     return { ok: true, slip: slipCode(this.desk.code), child: isChild(record.seen) };
   }
 }

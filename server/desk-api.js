@@ -122,7 +122,7 @@ export class DeskApi {
       }
       case "POST claim": {
         const result = this.register.claim(await this.#open(body.ref), Array.isArray(body.answers) ? body.answers : [], caller);
-        if (!result.ok) await this.store?.put("failed", [...this.register.failed]);
+        await this.store?.put("failed", [...this.register.failed]);
         return json(result);
       }
     }

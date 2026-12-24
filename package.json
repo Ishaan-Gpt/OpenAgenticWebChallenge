@@ -1,0 +1,16 @@
+{
+  "name": "diya",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Find someone you lost in a crowd by asking every help desk's own agent, with no central database.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs --target local",
+    "build:live": "node scripts/build.mjs --target live",
+    "start": "node scripts/build.mjs --target local && node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "bench": "node bench/benchmark.mjs"
+  }
+}
